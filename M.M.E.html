@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musavvir - Dasturchi Portfoliyasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Avvalgi CSS kodlaringiz bu yerda qoladi */
+        /* Faqat quyidagi qo'shimcha stillarni qo'shing */
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--success);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.error {
+            background: var(--secondary);
+        }
+        
+        .form-group input.error,
+        .form-group textarea.error {
+            box-shadow: 0 0 0 2px var(--secondary);
+        }
+    </style>
+</head>
+<body>
+       <title>Musavvir - Dasturchi Portfoliyasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --info: #3498db;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header qismi */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero section */
+        .hero {
+            padding: 150px 0 100px;
+            text-align: center;
+            background: url('data:image/jpeg;base64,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')
+            overflow hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.7), rgba(255, 101, 132, 0.7));
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #fff, var(--accent), #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 5s infinite alternate;
+        }
+        
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover:before {
+            opacity: 1;
+        }
+        
+        /* Bo'limlar */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+        
+        /* Men haqimda */
+        .about {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+        }
+        
+        .about-img:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.1);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        /* Ko'nikmalar */
+        .skills {
+            background: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+        
+        .skills:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .skill-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, rgba(108, 99, 255, 0.2), rgba(255, 101, 132, 0.2));
+        }
+        
+        .skill-card i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        /* Loyihalar */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .project-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+        
+        .project-info {
+            padding: 25px;
+        }
+        
+        .project-info h3 {
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .project-tag {
+            padding: 5px 12px;
+            background: rgba(108, 99, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+        
+        /* Aloqa */
+        .contact {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+        }
+        
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Responsive dizayn */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animatsiyalar */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Musavvir</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="about">Men haqimda</a></li>
+                    <li><a href="#skills">Ko'nikmalar</a></li>
+                    <li><a href="#projects">Loyihalar</a></li>
+                    <li><a href="#contact">Aloqa</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Musavvir - Dasturchi va Dizayner</h1>
+            <p>Men veb-dasturlash va dizayn sohasida yangi g'oyalarni amalga oshiraman</p>
+            <a href="#projects" class="btn">Loyihalarimni ko'ring</a>
+        </div>
+    </section>
+
+    <!-- Men haqimda -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Men haqimda</h2>
+            <div class="about-content">
+                <div class="about-img floating">
+                    <img src="photo_2025-04-09_21-11-04.jpg" alt="Musavvir">
+                </div>
+                <div class="about-text">
+                    <h3>Salom, mening ismim Musavvir</h3>
+                    <p>Men frontend dasturlash tilida ishlaydigan dasturchiman. 3 yildan ortiq tajribaga egaman va turli xil loyihalarda ishlaganman.</p>
+                    <p>Mening asosiy maqsadim foydalanuvchilar uchun qulay va zamonaviy veb-saytlar yaratish. Men har doim yangi texnologiyalarni o'rganishga va o'z bilimlarimni yangilab borishga intilaman.</p>
+                    <p>Hozirda men turli xil kompaniyalar va frilanser sifatida mustaqil loyihalarda ishlamayman chunki 11yoshligim uchun kompaniyaga ishga kira olmayman.Lekin katta bo'lsam juda ham katta kompaniyalarga ishga kirishni maqsad qilganman.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ko'nikmalar -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Mening ko'nikmalarim</h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5</h3>
+                    <p>Semantik HTML va modern HTML5 API'lari bilan ishlash</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                    <p>CSS3, Flexbox, Grid, animatsiyalar va responsive dizayn</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js"></i>
+                    <h3>JavaScript</h3>
+                    <p>Modern JavaScript, ES6+, DOM manipulation va frameworklar</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-react"></i>
+                    <h3>React</h3>
+                    <p>React, Redux, Hooks va boshqa kutubxonalar bilan ishlash</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-node-js"></i>
+                    <h3>Wix</h3>
+                    <p>Server-side dizayn, Express va MongoDB bilan ishlash</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Grafik Dizayn</h3>
+                    <p>Figma va Adobe XD yordamida interfeyslar yaratish</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyihalar -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Mening loyihalarim</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                  <div class="project-img">
+                        <img src="ovqat.png" alt="Loyiha 1">
+                    </div>
+                    <div class="project-info">
+                        <h3>Ovqat sotish sayti</h3>
+                        <p>React va CSS3 yordamida yaratilgan to'liq funktsional onlayn do'kon</p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">HTML5</span>
+                            <span class="project-tag">CSS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-video">
+                        <video src="yotube.png" alt="Loyiha 2"><video>
+                    </div>
+                    <div class="project-info">
+                        <h3>Youclone pro</h3>
+                        <p>JavaScript va Firebase asosida qurilgan modern blog platformasi</p>
+                        <div class="project-tags">
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">Firebase</span>
+                            <span class="project-tag">CSS3</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="Nomsiz.png" alt="Loyiha 3">
+                    </div>
+                    <div class="project-info">
+                        <h3>Bmw World</h3>
+                        <p>Html,css va javascript  orqali yaratilgan bmw showroom</p>
+                        <div class="project-tags">
+                            <span class="project-tag">API</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">HTML5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    
+    <!-- Aloqa -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Bog'lanish</h2>
+            <div class="contact-form">
+                <form id="xnnblqvd">
+                    <div class="form-group">
+                        <label for="name">Ism</label>
+                        <input type="text" id="name" name="name" placeholder="Ismingiz" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Email manzilingiz" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Xabar</label>
+                        <textarea id="message" name="message" placeholder="Xabaringiz" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Xabar yuborish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast bildirishnoma -->
+    <div id="toast" class="toast"></div>
+
+    <!-- JavaScript qismi -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Form ma'lumotlarini yig'amiz
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Yuborish tugmasini ishlayotgan holatga o'tkazamiz
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = "Yuborilmoqda...";
+            submitBtn.disabled = true;
+            
+            try {
+                // FormSpree yoki boshqa xizmat orqali yuborish
+                const response = await emailSendRequest(formData);
+                
+                if (response.ok) {
+                    showToast('Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog\'lanaman.', 'success');
+                    document.getElementById('contactForm').reset();
+                } else {
+                    throw new Error('Xabar yuborishda xatolik yuz berdi');
+                }
+            } catch (error) {
+                showToast('Xabar yuborishda xatolik yuz berdi. Iltimos, keyinroq qayta urunib ko\'ring.', 'error');
+                console.error('Xatolik:', error);
+            } finally {
+                // Tugmani qayta tiklaymiz
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Email yuborish funksiyasi (Formspree integrasiyasi)
+        async function emailSendRequest(data) {
+            // Formspree dan olingan ID ni quyidagicha ishlating
+            const formspreeEndpoint = "https://formspree.io/f/xnnblqvd";
+            
+            return fetch(formspreeEndpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+        }
+        
+        // Toast bildirishnomalar ko'rsatish
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = type === 'success' ? 'toast show' : 'toast show error';
+            
+            setTimeout(() => {
+                toast.className = 'toast';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
